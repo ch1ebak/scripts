@@ -5,19 +5,27 @@ set -u
 
 Files () {
   Projects () {
-    ghostty -e nvim ~/Projekty/
+  	emacsclient -c -a 'emacs' ~/Projekty/
   }
   NixOS_BTW () {
-  	ghostty -e nvim ~/.nixos-btw/
+  	emacsclient -c -a 'emacs' ~/.nixos-btw/configuration.nix
   }
   Dotfiles () {
-  	ghostty -e nvim ~/.dotfiles/.config/
+  	emacsclient -c -a 'emacs' ~/.dotfiles/.config/
+  }
+  Writing () {
+  	emacs --eval '(wg-open-workgroup nil)'
+  }
+  Notes () {
+  	emacs ~/Dokumenty/notatki
   }
   
   declare -a options=(
   	Dotfiles
   	NixOS_BTW
     Projects	
+		Notes
+		Writing
   	"Quit")
   
   choice=$(printf '%s\n' "${options[@]}" | rofi -m 1 -dmenu -i -l 20 -p 'Projects')
@@ -61,7 +69,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme ayu-mirage")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
 			sed -i 's@theme\ =\ *.*@theme\ =\ "ayu",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-			sed -i "s/load-theme\ '*.*/load-theme 'doom-ayu-mirage\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+			sed -i "s/load-theme\ '*.*/load-theme 'doom-ayu-mirage\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -85,7 +93,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme catppuccin")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "catppuccin-nvim",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'catppuccin\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'catppuccin\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -109,7 +117,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme dracula")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "dracula",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-dracula\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-dracula\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -133,7 +141,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme everforest")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "everforest",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'everforest-hard-dark\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'everforest-hard-dark\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -157,7 +165,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme gruvbox")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "gruvbox",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-gruvbox\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-gruvbox\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -181,7 +189,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme kanagawa-wave")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "auto",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'kanagawa-wave\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'kanagawa-wave\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -205,7 +213,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme modus")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "modus",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'modus-vivevndi\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'modus-vivevndi\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -229,7 +237,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme onedark")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "onedark",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-one\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-one\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -253,7 +261,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme poimandres")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "poimandres",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'poimandres\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'poimandres\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -277,7 +285,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme nordic")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "auto",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-spacegrey\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-spacegrey\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
@@ -301,7 +309,7 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme tokyonight")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "tokyonight",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-tokyo-night\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-tokyo-night\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
