@@ -53,30 +53,6 @@ fi
 }
 
 Themes () {
-  ayu () {
-    # rofi
-    sed -i 's@themes/*.*@themes/ayu"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Ayu Mirage@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Ayu Mirage",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme ayu-mirage")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-			sed -i 's@theme\ =\ *.*@theme\ =\ "ayu",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-			sed -i "s/load-theme\ '*.*/load-theme 'doom-ayu-mirage\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/ayu.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
   catppuccin () {
     # rofi
     sed -i 's@themes/*.*@themes/catppuccin"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
@@ -149,54 +125,6 @@ Themes () {
 		sed -i 's@themes/*.*@themes/everforest.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
     nohup bash -c "mmsg dispatch reload_config"
   }
-  gruvbox () {
-    # rofi
-    sed -i 's@themes/*.*@themes/gruvbox"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Gruvbox\ Dark@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "GruvboxDark",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme gruvbox")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "gruvbox",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-gruvbox\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/gruvbox.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
-  kanagawa () {
-    # rofi
-    sed -i 's@themes/*.*@themes/kanagawa"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Kanagawa\ Wave@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Kanagawa (Gogh)",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme kanagawa-wave")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "auto",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'kanagawa-wave\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/kanagawa.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
   modus () {
     # rofi
     sed -i 's@themes/*.*@themes/modus"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
@@ -213,60 +141,12 @@ Themes () {
       sed -i 's@colorscheme\ *.*@colorscheme modus")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
       sed -i 's@theme\ =\ *.*@theme\ =\ "modus",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
 		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'modus-vivevndi\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
+      sed -i "s/load-theme\ '*.*/load-theme 'modus-vivendi\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
 		else
 			echo "Editor not updated"
 		fi
     # WMs
 		sed -i 's@themes/*.*@themes/modus.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
-  onedark () {
-    # rofi
-    sed -i 's@themes/*.*@themes/onedark"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ One Half Dark@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "OneHalfDark",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme onedark")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "onedark",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-one\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/onedark.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
-  poimandres () {
-    # rofi
-    sed -i 's@themes/*.*@themes/poimandres"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Poimandres@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Poimandres",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme poimandres")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "poimandres",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'poimandres\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/poimandres.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
     nohup bash -c "mmsg dispatch reload_config"
   }
   spacegray () {
@@ -318,15 +198,10 @@ Themes () {
     nohup bash -c "mmsg dispatch reload_config"
   }
   declare -a options=(
-  ayu
   catppuccin
   dracula
   everforest
-  gruvbox
-  kanagawa
   modus
-  onedark
-  poimandres
   spacegray
   tokyonight
   "quit"
