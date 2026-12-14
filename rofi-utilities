@@ -53,81 +53,11 @@ fi
 }
 
 Themes () {
-  catppuccin () {
-    # rofi
-    sed -i 's@themes/*.*@themes/catppuccin"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Catppuccin Mocha@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Catppuccin Mocha",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme catppuccin")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "catppuccin-nvim",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'catppuccin\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/catppuccin.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
-  dracula () {
-    # rofi
-    sed -i 's@themes/*.*@themes/dracula"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Dracula@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Dracula (Official)",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme dracula")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "dracula",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'doom-dracula\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-		# WMs
-		sed -i 's@themes/*.*@themes/dracula.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
-  everforest () {
-    # rofi
-    sed -i 's@themes/*.*@themes/everforest"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
-    # terminal
-    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
-      sed -i 's@theme*.*@theme\ =\ Everforest\ Dark\ Hard@g' /home/"$USER"/.dotfiles/.config/ghostty/config
-    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
-      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Everforest Dark (Gogh)",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
-    else
-      echo "Terminal not updated"
-    fi
-		# editors
-		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
-      sed -i 's@colorscheme\ *.*@colorscheme everforest")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/colorscheme.lua
-      sed -i 's@theme\ =\ *.*@theme\ =\ "everforest",@g' /home/"$USER"/.dotfiles/.config/nvim/lua/plugins/lualine.lua
-		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
-      sed -i "s/load-theme\ '*.*/load-theme 'everforest-hard-dark\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/modules/xd-interface.el
-		else
-			echo "Editor not updated"
-		fi
-    # WMs
-		sed -i 's@themes/*.*@themes/everforest.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-    nohup bash -c "mmsg dispatch reload_config"
-  }
   modus () {
     # rofi
     sed -i 's@themes/*.*@themes/modus"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # superfile
+    sed -i 's@theme*.*@theme\ =\ "hacks"@g' /home/"$USER"/.dotfiles/.config/superfile/config.toml
     # terminal
     if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
       sed -i 's@theme*.*@theme\ =\ Modus Vivendi@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -152,6 +82,8 @@ Themes () {
   spacegray () {
     # rofi
     sed -i 's@themes/*.*@themes/spacegray"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # superfile
+    sed -i 's@theme*.*@theme\ =\ "nord"@g' /home/"$USER"/.dotfiles/.config/superfile/config.toml
 		# terminal
     if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
       sed -i 's@theme*.*@theme\ =\ Spacegray@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -176,6 +108,8 @@ Themes () {
   tokyonight () {
     # rofi
     sed -i 's@themes/*.*@themes/tokyonight"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # superfile
+    sed -i 's@theme*.*@theme\ =\ "tokyonight"@g' /home/"$USER"/.dotfiles/.config/superfile/config.toml
     # terminal
     if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
       sed -i 's@theme*.*@theme\ =\ TokyoNight@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -198,9 +132,6 @@ Themes () {
     nohup bash -c "mmsg dispatch reload_config"
   }
   declare -a options=(
-  catppuccin
-  dracula
-  everforest
   modus
   spacegray
   tokyonight
