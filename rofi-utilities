@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+
+set -e
+set -u
+
+Files () {
+  Projects () {
+  	emacsclient -c -a 'emacs' ~/Projekty/
+  }
+  NixOS_BTW () {
+  	emacsclient -c -a 'emacs' ~/.nixos-btw/configuration.nix
+  }
+  Dotfiles () {
+  	emacsclient -c -a 'emacs' ~/.dotfiles/.config/
+  }
+  Writing () {
+  	emacs --eval '(wg-open-workgroup nil)'
+  }
+  Notes () {
+  	emacs ~/Dokumenty/notatki
+  }
+  
+  declare -a options=(
+  	Dotfiles
+  	NixOS_BTW
+    Projects	
+		Notes
+		Writing
+  	"Quit")
+  
+  choice=$(printf '%s\n' "${options[@]}" | rofi -m 1 -dmenu -i -l 20 -p 'Projects')
+  
+  if [[ "$choice" == quit ]]; then
+  	echo "Program Terminated." && exit 1
+  elif [ "$choice" ]; then
+  	cfg=$(printf '%s\n' "${choice}" | awk '{print $NF}')
+  	"$cfg"
+  else
+  	echo "Program Terminated." && exit 1
+  fi
+}
+
+Screenshot () {
+if [ "$XDG_SESSION_TYPE" = 'wayland' ]; then
+  sleep 1; grim -o HDMI-A-1 -t png -l 5 /mnt/User/Obrazy/screenshots/$(date +'%s_grim.png')
+  notify-send "Screenshot Taken"
+elif [ "$XDG_SESSION_TYPE" = 'x11' ]; then
+  scrot -d 1 -M 0 -q 9
+  notify-send "Screenshot Taken"
+else
+  echo "What?"
+fi
+}
+
+Themes () {
+  modus () {
+    # rofi
+    sed -i 's@themes/*.*@themes/modus"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # terminal
+    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
+      sed -i 's@theme*.*@theme\ =\ Modus Vivendi@g' /home/"$USER"/.dotfiles/.config/ghostty/config
+    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
+      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Modus-Vivendi",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
+    else
+      echo "Terminal not updated"
+    fi
+		# editors
+		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
+      sed -i 's@colorscheme\ *.*@colorscheme modus")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/interface.lua
+		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
+      sed -i "s/load-theme\ '*.*/load-theme 'modus-vivendi\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+		else
+			echo "Editor not updated"
+		fi
+    # WMs
+		sed -i 's@themes/*.*@themes/modus.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
+    nohup bash -c "mmsg dispatch reload_config"
+  }
+  onedark () {
+    # rofi
+    sed -i 's@themes/*.*@themes/onedark"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # terminal
+    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
+      sed -i 's@theme*.*@theme\ =\ One Half Dark@g' /home/"$USER"/.dotfiles/.config/ghostty/config
+    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
+      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "OneHalfDark",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
+    else
+      echo "Terminal not updated"
+    fi
+    # editors
+    if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
+      sed -i 's@colorscheme\ *.*@colorscheme onedark")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/interface.lua
+    elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-one\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+    else
+      echo "Editor not updated"
+    fi
+    # WMs
+    sed -i 's@themes/*.*@themes/onedark.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
+    nohup bash -c "mmsg dispatch reload_config"
+  }
+  spacegray () {
+    # rofi
+    sed -i 's@themes/*.*@themes/spacegray"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+		# terminal
+    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
+      sed -i 's@theme*.*@theme\ =\ Spacegray@g' /home/"$USER"/.dotfiles/.config/ghostty/config
+    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
+      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "SpaceGray",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
+    else
+      echo "Terminal not updated"
+    fi
+		# editors
+		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
+      sed -i 's@colorscheme\ *.*@colorscheme nordic")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/interface.lua
+		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-spacegrey\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+		else
+			echo "Editor not updated"
+		fi
+    # WMs
+		sed -i 's@themes/*.*@themes/spacegray.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
+    nohup bash -c "mmsg dispatch reload_config"
+  }
+  tokyonight () {
+    # rofi
+    sed -i 's@themes/*.*@themes/tokyonight"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
+    # terminal
+    if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
+      sed -i 's@theme*.*@theme\ =\ TokyoNight@g' /home/"$USER"/.dotfiles/.config/ghostty/config
+    elif [ -d /home/"$USER"/.dotfiles/.config/wezterm ]; then
+      sed -i 's/color_scheme\ =\ "*.*/color_scheme\ =\ "Tokyo Night",/g' /home/"$USER"/.dotfiles/.config/wezterm/wezterm.lua 
+    else
+      echo "Terminal not updated"
+    fi
+		# editors
+		if [ -d /home/"$USER"/.dotfiles/.config/nvim ]; then
+      sed -i 's@colorscheme\ *.*@colorscheme tokyonight")@g' /home/"$USER"/.dotfiles/.config/nvim/lua/core/interface.lua
+		elif [ -d /home/"$USER"/.dotfiles/.config/emacs ]; then
+      sed -i "s/load-theme\ '*.*/load-theme 'doom-tokyo-night\ :no-confirm)/g" /home/"$USER"/.dotfiles/.config/emacs/init.el
+		else
+			echo "Editor not updated"
+		fi
+    # WMs
+		sed -i 's@themes/*.*@themes/tokyonight.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
+    nohup bash -c "mmsg dispatch reload_config"
+  }
+  declare -a options=(
+  modus
+  onedark
+  spacegray
+  tokyonight
+  "quit"
+  )
+  choice=$(printf '%s\n' "${options[@]}" | rofi -m 1 -dmenu -i -l 20 -p 'Utilities')
+  if [[ "$choice" == quit ]]; then
+    echo "Program Terminated." && exit 1
+  elif [ "$choice" ]; then
+    cfg=$(printf '%s\n' "${choice}" | awk '{print $NF}')
+    "$cfg"
+  else
+    echo "What?" && exit 1
+  fi
+}
+
+declare -a options=(
+Files
+Screenshot
+Themes
+"Quit"
+)
+
+choice=$(printf '%s\n' "${options[@]}" | rofi -m 1 -dmenu -i -l 20 -p 'Utilities')
+
+if [[ "$choice" == quit ]]; then
+	echo "Program Terminated." && exit 1
+elif [ "$choice" ]; then
+	cfg=$(printf '%s\n' "${choice}" | awk '{print $NF}')
+	"$cfg"
+else
+	echo "Program Terminated." && exit 1
+fi
