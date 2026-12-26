@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 
 set -e
-set -u
+
+# Colors
+BLUE='\e[1;34m'
+GREEN='\e[0;32m'
+NC='\033[0m'
 
 # Themes
 modus () {
-  # rofi
-  sed -i 's@themes/*.*@themes/modus"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
   # terminal
   if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
     sed -i 's@theme*.*@theme\ =\ Modus Vivendi@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -25,12 +27,10 @@ modus () {
 	fi
   # WMs
 	sed -i 's@themes/*.*@themes/modus.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-  nohup bash -c "mmsg dispatch reload_config"
+  mmsg dispatch reload_config
 }
 
 onedark () {
-  # rofi
-  sed -i 's@themes/*.*@themes/onedark"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
   # terminal
   if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
     sed -i 's@theme*.*@theme\ =\ One Half Dark@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -49,12 +49,10 @@ onedark () {
   fi
   # WMs
   sed -i 's@themes/*.*@themes/onedark.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-  nohup bash -c "mmsg dispatch reload_config"
+  mmsg dispatch reload_config
 }
 
 spacegray () {
-  # rofi
-  sed -i 's@themes/*.*@themes/spacegray"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
 	# terminal
   if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
     sed -i 's@theme*.*@theme\ =\ Spacegray@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -73,12 +71,10 @@ spacegray () {
 	fi
   # WMs
 	sed -i 's@themes/*.*@themes/spacegray.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-  nohup bash -c "mmsg dispatch reload_config"
+  mmsg dispatch reload_config
 }
 
 tokyonight () {
-  # rofi
-  sed -i 's@themes/*.*@themes/tokyonight"@g' /home/"$USER"/.dotfiles/.config/rofi/config.rasi
   # terminal
   if [ -d /home/"$USER"/.dotfiles/.config/ghostty ]; then
     sed -i 's@theme*.*@theme\ =\ TokyoNight@g' /home/"$USER"/.dotfiles/.config/ghostty/config
@@ -97,15 +93,23 @@ tokyonight () {
 	fi
   # WMs
 	sed -i 's@themes/*.*@themes/tokyonight.conf@g' /home/"$USER"/.dotfiles/.config/mango/config.conf
-  nohup bash -c "mmsg dispatch reload_config"
+  mmsg dispatch reload_config
 }
 
 
 # Output
+echo -e "${BLUE}
+▗▄▄▄▖▗▖ ▗▖▗▄▄▄▖▗▖  ▗▖▗▄▄▄▖     ▗▄▄▖▗▖ ▗▖▗▄▄▄▖▗▄▄▄▖▗▄▄▖▗▖ ▗▖▗▄▄▄▖▗▄▄▖ 
+  █  ▐▌ ▐▌▐▌   ▐▛▚▞▜▌▐▌       ▐▌   ▐▌ ▐▌  █    █ ▐▌   ▐▌ ▐▌▐▌   ▐▌ ▐▌
+  █  ▐▛▀▜▌▐▛▀▀▘▐▌  ▐▌▐▛▀▀▘     ▝▀▚▖▐▌ ▐▌  █    █ ▐▌   ▐▛▀▜▌▐▛▀▀▘▐▛▀▚▖
+  █  ▐▌ ▐▌▐▙▄▄▖▐▌  ▐▌▐▙▄▄▖    ▗▄▄▞▘▐▙█▟▌▗▄█▄▖  █ ▝▚▄▄▖▐▌ ▐▌▐▙▄▄▖▐▌ ▐▌
+${NC}
+"
+
 while true; do
   options=("Modus" "One Dark" "Spacegray" "Tokyo Night" "Quit")
 
-  echo -e "Select an option: "
+  echo -e "${GREEN}Select an option:${NC} "
   select opt in "${options[@]}"; do
     case $REPLY in
       1) modus; exit 1 ;;
